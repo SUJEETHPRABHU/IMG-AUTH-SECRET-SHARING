@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMG AUTH // Cybersecurity Dashboard</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">IA</span><div><strong>IMG AUTH</strong><small>SECURE WORKSPACE</small></div></div>
+    <nav>
+      <button class="nav-item active" data-tab="protect"><span>01</span> Protect</button>
+      <button class="nav-item" data-tab="reconstruct"><span>02</span> Reconstruct</button>
+      <button class="nav-item" data-tab="benchmark"><span>03</span> Benchmark</button>
+      <button class="nav-item" data-tab="history"><span>04</span> Session Log</button>
+    </nav>
+    <div class="sidebar-status"><span class="status-dot"></span> LOCAL SECURE MODE</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><p class="eyebrow">OPERATIONS CONSOLE</p><h1 id="pageTitle">Protect Image</h1></div>
+      <div class="security-pill">AES-256-GCM <span>•</span> SHAMIR 257</div>
+    </header>
+
+    <section id="protect" class="tab-panel active">
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">SOURCE</p><h2>Image intake</h2></div><span id="sourceStatus" class="tag">WAITING</span></div>
+          <label class="dropzone" id="imageDrop">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp">
+            <div class="drop-icon">+</div>
+            <strong>Upload image</strong>
+            <span>PNG, JPEG, or supported PIL format</span>
+          </label>
+          <div id="imagePreviewWrap" class="preview-wrap hidden"><img id="imagePreview" alt="Uploaded image preview"></div>
+          <div id="imageMetadata" class="metadata-grid hidden"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">POLICY</p><h2>Threshold configuration</h2></div></div>
+          <div class="threshold-controls">
+            <label>Required shares <strong id="thresholdValue">3</strong><input id="thresholdInput" type="range" min="2" max="10" value="3"></label>
+            <label>Total shares <strong id="sharesValue">5</strong><input id="sharesInput" type="range" min="3" max="20" value="5"></label>
+          </div>
+          <div class="formula"><span>Secret</span><strong id="thresholdFormula">3 / 5</strong><span>AES-256 key</span></div>
+          <button id="generateBtn" class="primary-btn" disabled><span>Generate protected shares</span></button>
+        </article>
+      </div>
+      <div id="generateResult" class="result-panel hidden"></div>
+    </section>
+
+    <section id="reconstruct" class="tab-panel">
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">INPUT</p><h2>Share files</h2></div><span id="shareCount" class="tag">0 / 3</span></div>
+          <label class="dropzone compact" id="shareDrop">
+            <input id="shareInput" type="file" accept=".npz" multiple>
+            <div class="drop-icon">+</div>
+            <strong>Select share packages</strong>
+            <span>Multiple .npz files</span>
+          </label>
+          <div id="shareList" class="share-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">OUTPUT</p><h2>Recovered image</h2></div><span id="integrityTag" class="tag">NO RESULT</span></div>
+          <div id="recoverPreview" class="recover-preview"><span>Awaiting valid shares</span></div>
+          <button id="recoverBtn" class="primary-btn" disabled>Verify &amp; reconstruct</button>
+          <button id="downloadRecovered" class="secondary-btn hidden">Download recovered file</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmark" class="tab-panel">
+      <div class="benchmark-head panel">
+        <div><p class="eyebrow">RESEARCH DATA</p><h2>Architecture comparison</h2></div>
+        <button id="runBenchmark" class="secondary-btn">Run benchmark (1 trial)</button>
+      </div>
+      <div id="metricCards" class="metric-grid"></div>
+      <div class="panel table-panel"><div class="panel-head"><div><p class="eyebrow">RESULTS</p><h2>Measured configurations</h2></div></div><div id="benchmarkTable"></div></div>
+    </section>
+
+    <section id="history" class="tab-panel">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">SESSION</p><h2>Operation log</h2></div><button id="clearHistory" class="text-btn">Clear log</button></div>
+        <div id="historyList" class="history-list"><div class="empty-state">No operations recorded this session.</div></div>
+      </article>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <div id="loader" class="loader hidden"><div class="spinner"></div><span>Processing securely...</span></div>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

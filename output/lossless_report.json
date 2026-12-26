@@ -1,0 +1,10 @@
+{
+  "architecture": "AES-256-GCM + byte-wise Shamir over prime 257",
+  "input": "sample_100x100.png",
+  "input_bytes": 997,
+  "sha256": "88c9e4433f24e97ecc8e95e2db07295f8585d9b714f76974e0a3e385ca080645",
+  "n_shares": 5,
+  "threshold_k": 3,
+  "exact_file_bytes_recoverable": true,
+  "output_dir": "output"
+}

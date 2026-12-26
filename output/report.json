@@ -1,0 +1,29 @@
+{
+  "input": "sample_100x100.png",
+  "threshold": 128,
+  "share_threshold_k": 3,
+  "total_shares_n": 5,
+  "image_shape": [
+    100,
+    100
+  ],
+  "rule150_matrix_shape": [
+    284,
+    284
+  ],
+  "rule150_width_rank": 283,
+  "rule150_invertible": false,
+  "hash_verified": null,
+  "exact_original_grayscale_recovered": false,
+  "note": "Thresholding loses grayscale intensity. Recovered output is binary, not original grayscale.",
+  "metadata": {
+    "image_shape": [
+      100,
+      100
+    ],
+    "image_bit_length": 80000,
+    "hash_bit_length": 256,
+    "payload_bit_length": 80256,
+    "matrix_side": 284
+  }
+}

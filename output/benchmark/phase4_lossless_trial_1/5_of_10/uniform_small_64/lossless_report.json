@@ -1,0 +1,10 @@
+{
+  "architecture": "AES-256-GCM + byte-wise Shamir over prime 257",
+  "input": "uniform_small_64.png",
+  "input_bytes": 122,
+  "sha256": "d73ac6b44e5c9b5beddf6a019a44f7ff1d9011c8d533f43ef23f36445e1ee17a",
+  "n_shares": 10,
+  "threshold_k": 5,
+  "exact_file_bytes_recoverable": true,
+  "output_dir": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\phase4_lossless_trial_1\\5_of_10\\uniform_small_64"
+}

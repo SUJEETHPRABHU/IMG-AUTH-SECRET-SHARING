@@ -1,0 +1,10 @@
+{
+  "architecture": "AES-256-GCM + byte-wise Shamir over prime 257",
+  "input": "jpeg_large_1024.jpg",
+  "input_bytes": 928185,
+  "sha256": "405f434828b80d45d12d8c5181ec78043e9f508d225217f20b78b0a66ce14ee6",
+  "n_shares": 10,
+  "threshold_k": 5,
+  "exact_file_bytes_recoverable": true,
+  "output_dir": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\phase4_threshold_validation\\5_of_10\\jpeg_large_1024"
+}

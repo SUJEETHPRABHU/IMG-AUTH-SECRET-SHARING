@@ -1,0 +1,1546 @@
+{
+  "parameters": {
+    "image_types": [
+      "grayscale_png",
+      "rgb_png",
+      "jpeg"
+    ],
+    "sizes": [
+      100,
+      256,
+      512,
+      1024
+    ],
+    "threshold": 128,
+    "n_shares": 5,
+    "threshold_k": 3,
+    "runs": 1
+  },
+  "timing_method": "Generation includes source file read/grayscale conversion or exact-byte AES-GCM encryption, share generation, NPZ serialization, report/artifact writes. Reconstruction includes threshold-share or key-share loading, secret recovery, decryption or Rule-150 reconstruction, and recovered file/image write.",
+  "interpretation": {
+    "phase1_original_baseline": "Input is converted to grayscale and thresholded to binary. Original grayscale and exact file bytes are intentionally not recoverable.",
+    "phase2_lossless": "Exact source bytes are AES-GCM encrypted and the AES-256 key is Shamir-shared. Recovery authenticates/decrypts and verifies exact bytes."
+  },
+  "results": [
+    {
+      "image_type": "grayscale_png",
+      "image_size": "100x100",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 997,
+      "original_sha256": "88c9e4433f24e97ecc8e95e2db07295f8585d9b714f76974e0a3e385ca080645",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\sample_100x100.png",
+      "generation": {
+        "mean": 0.22289730003103614,
+        "median": 0.22289730003103614,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.07165629998780787,
+        "median": 0.07165629998780787,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.29548099997919053,
+        "median": 0.29548099997919053,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 528483.0,
+        "median": 528483,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 531410.0,
+        "median": 531410,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 530413.0,
+        "median": 530413,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 527486.0,
+        "median": 527486,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 284,
+      "rule150_width_rank": 283,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 0.22289730003103614,
+          "reconstruction_time_seconds": 0.07165629998780787,
+          "original_file_size_bytes": 997,
+          "share_storage_bytes": 528483,
+          "total_artifact_storage_bytes": 531410,
+          "storage_overhead_bytes": 530413,
+          "share_overhead_bytes": 527486,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 284,
+          "rule150_width_rank": 283,
+          "rule150_invertible": false,
+          "wall_time_seconds": 0.29548099997919053,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "100x100",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 997,
+      "original_sha256": "88c9e4433f24e97ecc8e95e2db07295f8585d9b714f76974e0a3e385ca080645",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\sample_100x100.png",
+      "generation": {
+        "mean": 0.011363600031472743,
+        "median": 0.011363600031472743,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.06087599997408688,
+        "median": 0.06087599997408688,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.07453029998578131,
+        "median": 0.07453029998578131,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 14873.0,
+        "median": 14873,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 16280.0,
+        "median": 16280,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 15283.0,
+        "median": 15283,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 13876.0,
+        "median": 13876,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.011363600031472743,
+          "reconstruction_time_seconds": 0.06087599997408688,
+          "original_file_size_bytes": 997,
+          "share_storage_bytes": 14873,
+          "total_artifact_storage_bytes": 16280,
+          "storage_overhead_bytes": 15283,
+          "share_overhead_bytes": 13876,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "88c9e4433f24e97ecc8e95e2db07295f8585d9b714f76974e0a3e385ca080645",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.07453029998578131,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "256x256",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 30793,
+      "original_sha256": "637359e33344c0333e7db7d78568d115ed6d6e46e6a93c1ee2f6857cc4d1f24d",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\grayscale_png_256x256.png",
+      "generation": {
+        "mean": 1.4217299000592902,
+        "median": 1.4217299000592902,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.12868269998580217,
+        "median": 0.12868269998580217,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 1.552104500005953,
+        "median": 1.552104500005953,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 3409986.0,
+        "median": 3409986,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 3445821.0,
+        "median": 3445821,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 3415028.0,
+        "median": 3415028,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 3379193.0,
+        "median": 3379193,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 725,
+      "rule150_width_rank": 724,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 1.4217299000592902,
+          "reconstruction_time_seconds": 0.12868269998580217,
+          "original_file_size_bytes": 30793,
+          "share_storage_bytes": 3409986,
+          "total_artifact_storage_bytes": 3445821,
+          "storage_overhead_bytes": 3415028,
+          "share_overhead_bytes": 3379193,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 725,
+          "rule150_width_rank": 724,
+          "rule150_invertible": false,
+          "wall_time_seconds": 1.552104500005953,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "256x256",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 30793,
+      "original_sha256": "637359e33344c0333e7db7d78568d115ed6d6e46e6a93c1ee2f6857cc4d1f24d",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\grayscale_png_256x256.png",
+      "generation": {
+        "mean": 0.00975759990978986,
+        "median": 0.00975759990978986,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.06697300006635487,
+        "median": 0.06697300006635487,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.09250589995644987,
+        "median": 0.09250589995644987,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 163904.0,
+        "median": 163904,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 195116.0,
+        "median": 195116,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 164323.0,
+        "median": 164323,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 133111.0,
+        "median": 133111,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.00975759990978986,
+          "reconstruction_time_seconds": 0.06697300006635487,
+          "original_file_size_bytes": 30793,
+          "share_storage_bytes": 163904,
+          "total_artifact_storage_bytes": 195116,
+          "storage_overhead_bytes": 164323,
+          "share_overhead_bytes": 133111,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "637359e33344c0333e7db7d78568d115ed6d6e46e6a93c1ee2f6857cc4d1f24d",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.09250589995644987,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "512x512",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 63524,
+      "original_sha256": "8aee2f02be013e5d637aef350f09f114d7f07114761debff1c75e916f2cc3b42",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\grayscale_png_512x512.png",
+      "generation": {
+        "mean": 5.7216946999542415,
+        "median": 5.7216946999542415,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 5.507389500038698,
+        "median": 5.507389500038698,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 11.234584099962376,
+        "median": 11.234584099962376,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 13601849.0,
+        "median": 13601849,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 13733217.0,
+        "median": 13733217,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 13669693.0,
+        "median": 13669693,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 13538325.0,
+        "median": 13538325,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": true,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_verified",
+      "rule150_width": 1449,
+      "rule150_width_rank": 1449,
+      "rule150_invertible": true,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 5.7216946999542415,
+          "reconstruction_time_seconds": 5.507389500038698,
+          "original_file_size_bytes": 63524,
+          "share_storage_bytes": 13601849,
+          "total_artifact_storage_bytes": 13733217,
+          "storage_overhead_bytes": 13669693,
+          "share_overhead_bytes": 13538325,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": true,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_verified",
+          "recovered_binary_sha256": "2fc315bcc180773825a200adf88b70cacb57a948361ffa731ea0ee77bf47a162",
+          "rule150_width": 1449,
+          "rule150_width_rank": 1449,
+          "rule150_invertible": true,
+          "wall_time_seconds": 11.234584099962376,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "512x512",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 63524,
+      "original_sha256": "8aee2f02be013e5d637aef350f09f114d7f07114761debff1c75e916f2cc3b42",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\grayscale_png_512x512.png",
+      "generation": {
+        "mean": 0.019635799922980368,
+        "median": 0.019635799922980368,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.06994329998269677,
+        "median": 0.06994329998269677,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.1015511000296101,
+        "median": 0.1015511000296101,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 327667.0,
+        "median": 327667,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 391610.0,
+        "median": 391610,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 328086.0,
+        "median": 328086,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 264143.0,
+        "median": 264143,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.019635799922980368,
+          "reconstruction_time_seconds": 0.06994329998269677,
+          "original_file_size_bytes": 63524,
+          "share_storage_bytes": 327667,
+          "total_artifact_storage_bytes": 391610,
+          "storage_overhead_bytes": 328086,
+          "share_overhead_bytes": 264143,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "8aee2f02be013e5d637aef350f09f114d7f07114761debff1c75e916f2cc3b42",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.1015511000296101,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "1024x1024",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 137660,
+      "original_sha256": "775f8df3dc6b633e18732d07ca4c4cae810fe0bcccc77e373ade43acdf526842",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\grayscale_png_1024x1024.png",
+      "generation": {
+        "mean": 22.751518499921076,
+        "median": 22.751518499921076,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 1.53694500005804,
+        "median": 1.53694500005804,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 24.29596599994693,
+        "median": 24.29596599994693,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 54351990.0,
+        "median": 54351990,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 54760387.0,
+        "median": 54760387,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 54622727.0,
+        "median": 54622727,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 54214330.0,
+        "median": 54214330,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 2897,
+      "rule150_width_rank": 2896,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 22.751518499921076,
+          "reconstruction_time_seconds": 1.53694500005804,
+          "original_file_size_bytes": 137660,
+          "share_storage_bytes": 54351990,
+          "total_artifact_storage_bytes": 54760387,
+          "storage_overhead_bytes": 54622727,
+          "share_overhead_bytes": 54214330,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 2897,
+          "rule150_width_rank": 2896,
+          "rule150_invertible": false,
+          "wall_time_seconds": 24.29596599994693,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "grayscale_png",
+      "image_size": "1024x1024",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 137660,
+      "original_sha256": "775f8df3dc6b633e18732d07ca4c4cae810fe0bcccc77e373ade43acdf526842",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\grayscale_png_1024x1024.png",
+      "generation": {
+        "mean": 0.03658489999361336,
+        "median": 0.03658489999361336,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.052474700030870736,
+        "median": 0.052474700030870736,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.09733330004382879,
+        "median": 0.09733330004382879,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 698478.0,
+        "median": 698478,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 836562.0,
+        "median": 836562,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 698902.0,
+        "median": 698902,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 560818.0,
+        "median": 560818,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.03658489999361336,
+          "reconstruction_time_seconds": 0.052474700030870736,
+          "original_file_size_bytes": 137660,
+          "share_storage_bytes": 698478,
+          "total_artifact_storage_bytes": 836562,
+          "storage_overhead_bytes": 698902,
+          "share_overhead_bytes": 560818,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "775f8df3dc6b633e18732d07ca4c4cae810fe0bcccc77e373ade43acdf526842",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.09733330004382879,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "rgb_png",
+      "image_size": "256x256",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 158412,
+      "original_sha256": "435cfa0f4410282bf74f56ea374609f985142f8d8f92ef7c07d836370c43c692",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\rgb_png_256x256.png",
+      "generation": {
+        "mean": 1.443354899995029,
+        "median": 1.443354899995029,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.1428767000325024,
+        "median": 0.1428767000325024,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 1.5880667999153957,
+        "median": 1.5880667999153957,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 3409525.0,
+        "median": 3409525,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 3458597.0,
+        "median": 3458597,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 3300185.0,
+        "median": 3300185,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 3251113.0,
+        "median": 3251113,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 725,
+      "rule150_width_rank": 724,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 1.443354899995029,
+          "reconstruction_time_seconds": 0.1428767000325024,
+          "original_file_size_bytes": 158412,
+          "share_storage_bytes": 3409525,
+          "total_artifact_storage_bytes": 3458597,
+          "storage_overhead_bytes": 3300185,
+          "share_overhead_bytes": 3251113,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 725,
+          "rule150_width_rank": 724,
+          "rule150_invertible": false,
+          "wall_time_seconds": 1.5880667999153957,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "rgb_png",
+      "image_size": "256x256",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 158412,
+      "original_sha256": "435cfa0f4410282bf74f56ea374609f985142f8d8f92ef7c07d836370c43c692",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\rgb_png_256x256.png",
+      "generation": {
+        "mean": 0.032022299943491817,
+        "median": 0.032022299943491817,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.04899819998536259,
+        "median": 0.04899819998536259,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.09110910003073514,
+        "median": 0.09110910003073514,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 802137.0,
+        "median": 802137,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 960957.0,
+        "median": 960957,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 802545.0,
+        "median": 802545,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 643725.0,
+        "median": 643725,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.032022299943491817,
+          "reconstruction_time_seconds": 0.04899819998536259,
+          "original_file_size_bytes": 158412,
+          "share_storage_bytes": 802137,
+          "total_artifact_storage_bytes": 960957,
+          "storage_overhead_bytes": 802545,
+          "share_overhead_bytes": 643725,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "435cfa0f4410282bf74f56ea374609f985142f8d8f92ef7c07d836370c43c692",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.09110910003073514,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "rgb_png",
+      "image_size": "512x512",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 324534,
+      "original_sha256": "fd5cc5b022bfedb19a261b55c62a840d29f76bb9f0f056c0447285c75e121f16",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\rgb_png_512x512.png",
+      "generation": {
+        "mean": 5.686718700104393,
+        "median": 5.686718700104393,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 5.539010299951769,
+        "median": 5.539010299951769,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 11.230160799925216,
+        "median": 11.230160799925216,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 13602564.0,
+        "median": 13602564,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 13774410.0,
+        "median": 13774410,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 13449876.0,
+        "median": 13449876,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 13278030.0,
+        "median": 13278030,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": true,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_verified",
+      "rule150_width": 1449,
+      "rule150_width_rank": 1449,
+      "rule150_invertible": true,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 5.686718700104393,
+          "reconstruction_time_seconds": 5.539010299951769,
+          "original_file_size_bytes": 324534,
+          "share_storage_bytes": 13602564,
+          "total_artifact_storage_bytes": 13774410,
+          "storage_overhead_bytes": 13449876,
+          "share_overhead_bytes": 13278030,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": true,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_verified",
+          "recovered_binary_sha256": "01c4b26a870e9d8b0897a31d5046bc964930d645323aab2c8d2e32df9abca3ef",
+          "rule150_width": 1449,
+          "rule150_width_rank": 1449,
+          "rule150_invertible": true,
+          "wall_time_seconds": 11.230160799925216,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "rgb_png",
+      "image_size": "512x512",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 324534,
+      "original_sha256": "fd5cc5b022bfedb19a261b55c62a840d29f76bb9f0f056c0447285c75e121f16",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\rgb_png_512x512.png",
+      "generation": {
+        "mean": 0.06068009999580681,
+        "median": 0.06068009999580681,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.07171849999576807,
+        "median": 0.07171849999576807,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.14242080005351454,
+        "median": 0.14242080005351454,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 1633000.0,
+        "median": 1633000,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 1957942.0,
+        "median": 1957942,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 1633408.0,
+        "median": 1633408,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 1308466.0,
+        "median": 1308466,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.06068009999580681,
+          "reconstruction_time_seconds": 0.07171849999576807,
+          "original_file_size_bytes": 324534,
+          "share_storage_bytes": 1633000,
+          "total_artifact_storage_bytes": 1957942,
+          "storage_overhead_bytes": 1633408,
+          "share_overhead_bytes": 1308466,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "fd5cc5b022bfedb19a261b55c62a840d29f76bb9f0f056c0447285c75e121f16",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.14242080005351454,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "rgb_png",
+      "image_size": "1024x1024",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 672025,
+      "original_sha256": "6a3921f42c55c9bd6e60a531ff0d00b1c93455cd3cb400d5c09888fc6478ad7a",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\rgb_png_1024x1024.png",
+      "generation": {
+        "mean": 22.813183299964294,
+        "median": 22.813183299964294,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 1.5356576000340283,
+        "median": 1.5356576000340283,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 24.3564100000076,
+        "median": 24.3564100000076,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 54351067.0,
+        "median": 54351067,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 54851178.0,
+        "median": 54851178,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 54179153.0,
+        "median": 54179153,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 53679042.0,
+        "median": 53679042,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 2897,
+      "rule150_width_rank": 2896,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 22.813183299964294,
+          "reconstruction_time_seconds": 1.5356576000340283,
+          "original_file_size_bytes": 672025,
+          "share_storage_bytes": 54351067,
+          "total_artifact_storage_bytes": 54851178,
+          "storage_overhead_bytes": 54179153,
+          "share_overhead_bytes": 53679042,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 2897,
+          "rule150_width_rank": 2896,
+          "rule150_invertible": false,
+          "wall_time_seconds": 24.3564100000076,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "rgb_png",
+      "image_size": "1024x1024",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 672025,
+      "original_sha256": "6a3921f42c55c9bd6e60a531ff0d00b1c93455cd3cb400d5c09888fc6478ad7a",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\rgb_png_1024x1024.png",
+      "generation": {
+        "mean": 0.12979879998601973,
+        "median": 0.12979879998601973,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.05855290009640157,
+        "median": 0.05855290009640157,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.20317029999569058,
+        "median": 0.20317029999569058,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 3371038.0,
+        "median": 3371038,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 4043475.0,
+        "median": 4043475,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 3371450.0,
+        "median": 3371450,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 2699013.0,
+        "median": 2699013,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.12979879998601973,
+          "reconstruction_time_seconds": 0.05855290009640157,
+          "original_file_size_bytes": 672025,
+          "share_storage_bytes": 3371038,
+          "total_artifact_storage_bytes": 4043475,
+          "storage_overhead_bytes": 3371450,
+          "share_overhead_bytes": 2699013,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "6a3921f42c55c9bd6e60a531ff0d00b1c93455cd3cb400d5c09888fc6478ad7a",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.20317029999569058,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "jpeg",
+      "image_size": "256x256",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 55349,
+      "original_sha256": "98b7d7a45f0ea2517b035623dfa96be7cd9031877b55d3693c069bdf2b71b573",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\jpeg_256x256.jpg",
+      "generation": {
+        "mean": 1.4270553999813274,
+        "median": 1.4270553999813274,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.1365978999529034,
+        "median": 0.1365978999529034,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 1.5651286999927834,
+        "median": 1.5651286999927834,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 3409856.0,
+        "median": 3409856,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 3459924.0,
+        "median": 3459924,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 3404575.0,
+        "median": 3404575,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 3354507.0,
+        "median": 3354507,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 725,
+      "rule150_width_rank": 724,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 1.4270553999813274,
+          "reconstruction_time_seconds": 0.1365978999529034,
+          "original_file_size_bytes": 55349,
+          "share_storage_bytes": 3409856,
+          "total_artifact_storage_bytes": 3459924,
+          "storage_overhead_bytes": 3404575,
+          "share_overhead_bytes": 3354507,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 725,
+          "rule150_width_rank": 724,
+          "rule150_invertible": false,
+          "wall_time_seconds": 1.5651286999927834,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "jpeg",
+      "image_size": "256x256",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 55349,
+      "original_sha256": "98b7d7a45f0ea2517b035623dfa96be7cd9031877b55d3693c069bdf2b71b573",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\jpeg_256x256.jpg",
+      "generation": {
+        "mean": 0.013568800059147179,
+        "median": 0.013568800059147179,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.05523580010049045,
+        "median": 0.05523580010049045,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.08341520000249147,
+        "median": 0.08341520000249147,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 286661.0,
+        "median": 286661,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 342411.0,
+        "median": 342411,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 287062.0,
+        "median": 287062,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 231312.0,
+        "median": 231312,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.013568800059147179,
+          "reconstruction_time_seconds": 0.05523580010049045,
+          "original_file_size_bytes": 55349,
+          "share_storage_bytes": 286661,
+          "total_artifact_storage_bytes": 342411,
+          "storage_overhead_bytes": 287062,
+          "share_overhead_bytes": 231312,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "98b7d7a45f0ea2517b035623dfa96be7cd9031877b55d3693c069bdf2b71b573",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.08341520000249147,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "jpeg",
+      "image_size": "512x512",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 219509,
+      "original_sha256": "298bfd6d3ffcc0322736714b5b29cc2d682de4c9e0af98a966176f5ea2ca2c58",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\jpeg_512x512.jpg",
+      "generation": {
+        "mean": 5.693782299989834,
+        "median": 5.693782299989834,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 5.594916400033981,
+        "median": 5.594916400033981,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 11.294756999937817,
+        "median": 11.294756999937817,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 13601664.0,
+        "median": 13601664,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 13777458.0,
+        "median": 13777458,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 13557949.0,
+        "median": 13557949,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 13382155.0,
+        "median": 13382155,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": true,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_verified",
+      "rule150_width": 1449,
+      "rule150_width_rank": 1449,
+      "rule150_invertible": true,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 5.693782299989834,
+          "reconstruction_time_seconds": 5.594916400033981,
+          "original_file_size_bytes": 219509,
+          "share_storage_bytes": 13601664,
+          "total_artifact_storage_bytes": 13777458,
+          "storage_overhead_bytes": 13557949,
+          "share_overhead_bytes": 13382155,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": true,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_verified",
+          "recovered_binary_sha256": "5ffd78ecb20c4400d18be2c2705c2d6fa73aa9ff7552725f48ac92fcd2077c68",
+          "rule150_width": 1449,
+          "rule150_width_rank": 1449,
+          "rule150_invertible": true,
+          "wall_time_seconds": 11.294756999937817,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "jpeg",
+      "image_size": "512x512",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 219509,
+      "original_sha256": "298bfd6d3ffcc0322736714b5b29cc2d682de4c9e0af98a966176f5ea2ca2c58",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\jpeg_512x512.jpg",
+      "generation": {
+        "mean": 0.043059300049208105,
+        "median": 0.043059300049208105,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.052477499935775995,
+        "median": 0.052477499935775995,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.10686520009767264,
+        "median": 0.10686520009767264,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 1107693.0,
+        "median": 1107693,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 1327604.0,
+        "median": 1327604,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 1108095.0,
+        "median": 1108095,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 888184.0,
+        "median": 888184,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.043059300049208105,
+          "reconstruction_time_seconds": 0.052477499935775995,
+          "original_file_size_bytes": 219509,
+          "share_storage_bytes": 1107693,
+          "total_artifact_storage_bytes": 1327604,
+          "storage_overhead_bytes": 1108095,
+          "share_overhead_bytes": 888184,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "298bfd6d3ffcc0322736714b5b29cc2d682de4c9e0af98a966176f5ea2ca2c58",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.10686520009767264,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "jpeg",
+      "image_size": "1024x1024",
+      "architecture": "phase1_original_baseline",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 876152,
+      "original_sha256": "15edadcabe06b07d2bdf24c65d458405ba0e5e2920d39bca6059b4305cf80d8a",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\jpeg_1024x1024.jpg",
+      "generation": {
+        "mean": 22.816138499998488,
+        "median": 22.816138499998488,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 1.5508906999602914,
+        "median": 1.5508906999602914,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 24.374279799987562,
+        "median": 24.374279799987562,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 54349693.0,
+        "median": 54349693,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 54862388.0,
+        "median": 54862388,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 53986236.0,
+        "median": 53986236,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 53473541.0,
+        "median": 53473541,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": false,
+      "binary_reconstruction_verified": false,
+      "exact_file_bytes_verified": false,
+      "recovered_file_integrity": "binary_not_reconstructable",
+      "rule150_width": 2897,
+      "rule150_width_rank": 2896,
+      "rule150_invertible": false,
+      "trials": [
+        {
+          "architecture": "phase1_original_baseline",
+          "generation_time_seconds": 22.816138499998488,
+          "reconstruction_time_seconds": 1.5508906999602914,
+          "original_file_size_bytes": 876152,
+          "share_storage_bytes": 54349693,
+          "total_artifact_storage_bytes": 54862388,
+          "storage_overhead_bytes": 53986236,
+          "share_overhead_bytes": 53473541,
+          "exact_original_grayscale_recovered": false,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": false,
+          "recovered_file_integrity": "binary_not_reconstructable",
+          "recovered_binary_sha256": null,
+          "rule150_width": 2897,
+          "rule150_width_rank": 2896,
+          "rule150_invertible": false,
+          "wall_time_seconds": 24.374279799987562,
+          "trial": 1
+        }
+      ]
+    },
+    {
+      "image_type": "jpeg",
+      "image_size": "1024x1024",
+      "architecture": "phase2_lossless",
+      "n_shares": 5,
+      "threshold_k": 3,
+      "threshold": 128,
+      "runs": 1,
+      "original_file_size_bytes": 876152,
+      "original_sha256": "15edadcabe06b07d2bdf24c65d458405ba0e5e2920d39bca6059b4305cf80d8a",
+      "input_path": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\inputs\\jpeg_1024x1024.jpg",
+      "generation": {
+        "mean": 0.1573096999200061,
+        "median": 0.1573096999200061,
+        "stddev": 0.0
+      },
+      "reconstruction": {
+        "mean": 0.08482350001577288,
+        "median": 0.08482350001577288,
+        "stddev": 0.0
+      },
+      "wall_time": {
+        "mean": 0.25826489995233715,
+        "median": 0.25826489995233715,
+        "stddev": 0.0
+      },
+      "share_storage_bytes": {
+        "mean": 4391968.0,
+        "median": 4391968,
+        "stddev": 0.0
+      },
+      "total_artifact_storage_bytes": {
+        "mean": 5268526.0,
+        "median": 5268526,
+        "stddev": 0.0
+      },
+      "storage_overhead_bytes": {
+        "mean": 4392374.0,
+        "median": 4392374,
+        "stddev": 0.0
+      },
+      "share_overload_bytes": {
+        "mean": 3515816.0,
+        "median": 3515816,
+        "stddev": 0.0
+      },
+      "exact_original_grayscale_recovered": true,
+      "binary_reconstruction_verified": null,
+      "exact_file_bytes_verified": true,
+      "recovered_file_integrity": "exact_file_bytes_verified",
+      "rule150_width": null,
+      "rule150_width_rank": null,
+      "rule150_invertible": null,
+      "trials": [
+        {
+          "architecture": "phase2_lossless",
+          "generation_time_seconds": 0.1573096999200061,
+          "reconstruction_time_seconds": 0.08482350001577288,
+          "original_file_size_bytes": 876152,
+          "share_storage_bytes": 4391968,
+          "total_artifact_storage_bytes": 5268526,
+          "storage_overhead_bytes": 4392374,
+          "share_overhead_bytes": 3515816,
+          "exact_original_grayscale_recovered": true,
+          "binary_reconstruction_verified": null,
+          "exact_file_bytes_verified": true,
+          "recovered_file_integrity": "exact_file_bytes_verified",
+          "recovered_sha256": "15edadcabe06b07d2bdf24c65d458405ba0e5e2920d39bca6059b4305cf80d8a",
+          "rule150_width": null,
+          "rule150_width_rank": null,
+          "rule150_invertible": null,
+          "wall_time_seconds": 0.25826489995233715,
+          "trial": 1
+        }
+      ]
+    }
+  ]
+}

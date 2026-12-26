@@ -1,0 +1,10 @@
+{
+  "architecture": "AES-256-GCM + byte-wise Shamir over prime 257",
+  "input": "grayscale_32x32.png",
+  "input_bytes": 381,
+  "sha256": "6ceffdc7b7868f7a4e6a6e9eceac72bbf3016491f21833ec79df06ea3781590d",
+  "n_shares": 5,
+  "threshold_k": 3,
+  "exact_file_bytes_recoverable": true,
+  "output_dir": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\phase2_lossless_trial_1\\32x32"
+}

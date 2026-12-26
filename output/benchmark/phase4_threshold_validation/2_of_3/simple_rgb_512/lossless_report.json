@@ -1,0 +1,10 @@
+{
+  "architecture": "AES-256-GCM + byte-wise Shamir over prime 257",
+  "input": "simple_rgb_512.png",
+  "input_bytes": 7103,
+  "sha256": "45fb7516aabc4c37fb2946e59ef3cfab68f565fdf87e33ab14dbdc2dfdc827b9",
+  "n_shares": 3,
+  "threshold_k": 2,
+  "exact_file_bytes_recoverable": true,
+  "output_dir": "D:\\CLG\\IMG_AUTH_PROJECT_UNIFIED\\output\\benchmark\\phase4_threshold_validation\\2_of_3\\simple_rgb_512"
+}
